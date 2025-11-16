@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 2 Months</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(#faf7ef, #f3eee2);
+        margin: 0;
+        padding: 0;
+        color: #2f3e2f;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        padding: 30px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #1a3d1a;
+        margin-bottom: 10px;
+    }
+
+    .flowers {
+        font-size: 2.3rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    button, .link-btn {
+        background: #d4af37;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+    }
+
+    button:hover, .link-btn:hover {
+        background: #b8962f;
+    }
+
+    .question-section {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .question {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .options button {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+        background: #d4af37;
+        color: #2f3e2f;
+        border-radius: 10px;
+        border: 2px solid #d4af37;
+        font-size: 1.1rem;
+    }
+
+    .options button:hover {
+        background: #b8962f;
+        color: white;
+    }
+
+    #finalCarta {
+        display: none;
+        margin-top: 30px;
+        font-size: 1.2rem;
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        border: 2px solid #d4af37;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div id="inicio">
+        <div class="flowers">🌸🌿✨🌼🌿✨🌸</div>
+        <h1>Happy 2 Months</h1>
+        <p>Hice esto para ti. Representa el cariño y amor que te tengo, y por eso mismo te tengo una sorpresa al final.</p>
+        <button onclick="startQuestions()">Siguiente 💛</button>
+    </div>
+
+    <div id="questions" class="question-section"></div>
+
+    <div id="finalCarta">
+        <h2>💛 Feliz Mesiversario 💛</h2>
+        <p>
+        Amor, la verdad es que las palabras sobran para decir lo mucho que te amo. <br><br>
+        Eres una persona increíble; cada día me haces muy feliz. Tu sonrisa, tus ojos, tu cabello y tu forma de ser son cosas que nunca había encontrado en nadie. Esa autenticidad que te caracteriza me tiene completamente enamorado.<br><br>
+        ¿Qué hace que el tiempo se detenga? Cada minuto, segundo y hora contigo, cada día y cada mes, es increíble. Es como si cuando estoy contigo el tiempo no existiera. <br><br>
+        No hay manera de explicar cómo mis ojos te ven, cómo me tienes atrapado en tu corazón y cómo nunca te dejaré de amar. Agradezco muchísimo estos dos grandiosos meses contigo. <br><br>
+        Felices 2 meses, te amo. 💛
+        </p>
+
+        <button id="btnCanva" class="link-btn" onclick="openCanva()">Falta algo más 💛</button>
+    </div>
+</div>
+
+<script>
+const preguntas = [
+    {
+        pregunta: "¿Dónde nos conocimos?",
+        opciones: ["Tec de Monterrey", "Tecmi", "Loyola"],
+        correcta: "Tecmi"
+    },
+    {
+        pregunta: "¿Dónde te pedí que fueras mi novia?",
+        opciones: ["Parque", "Cine", "En mi casa"],
+        correcta: "Cine"
+    },
+    {
+        pregunta: "¿Cuándo te pedí que fuéramos novios?",
+        opciones: ["3 de enero", "4 de marzo", "16 de septiembre"],
+        correcta: "16 de septiembre"
+    },
+    {
+        pregunta: "¿Cuál fue nuestra primera interacción?",
+        opciones: ["Saludarnos en el propedéutico", "El nememenes que rico", "La fiesta de Vane"],
+        correcta: "El nememenes que rico"
+    },
+    {
+        pregunta: "¿Cuál fue el primer regalo que te di?",
+        opciones: ["Las flores amarillas", "Una carta", "Las lechitas"],
+        correcta: "Las flores amarillas"
+    }
+];
+
+let index = 0;
+
+function startQuestions() {
+    document.getElementById('inicio').style.display = 'none';
+    mostrarPregunta();
+}
+
+function mostrarPregunta() {
+    const cont = document.getElementById('questions');
+    cont.style.display = 'block';
+
+    if (index >= preguntas.length) {
+        cont.style.display = 'none';
+        document.getElementById('finalCarta').style.display = 'block';
+        return;
+    }
+
+    const q = preguntas[index];
+
+    cont.innerHTML = `
+        <div class="question">${q.pregunta}</div>
+        <div class="options">
+            ${q.opciones.map(op => `<button onclick=\"check('${op}')\">${op}</button>`).join('')}
+        </div>
+    `;
+}
+
+function check(respuesta) {
+    if (respuesta === preguntas[index].correcta) {
+        index++;
+        mostrarPregunta();
+    } else {
+        alert("Ups, intenta de nuevo mi amor 💛");
+    }
+}
+function openCanva(){
+    // Abrir enlace en nueva pestaña
+    window.open('https://www.canva.com/design/DAG44iLBiHo/fDjKGZZOFD-8Pc_61hSKQg/view?utm_content=DAG44iLBiHo&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h9afa986eaf', '_blank');
+}
+
+</script>
+
+</body>
+</html>
+
